@@ -25,6 +25,12 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
+// Fail fast: the gate rebuilds dossier.json from game/, so a missing game/index.html only
+// surfaces later as a cryptic scorer refusal — refuse here, with the reason in plain words.
+if (!existsSync(join(here, 'game', 'index.html'))) {
+  console.error('main.ts: no game/index.html beside this file — the entry would be refused by the scorer');
+  process.exit(1);
+}
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });

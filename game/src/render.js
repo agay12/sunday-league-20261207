@@ -275,26 +275,30 @@ export function createRenderer(canvas) {
     ctx.fillStyle = PALETTE.away;
     ctx.fillRect(x + w - 14, y + 4, 10, 32);
 
-    ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
     ctx.fillStyle = PALETTE.text;
-    ctx.font = `bold 15px ${FONT}`;
-    ctx.fillText('SUNDAY LEAGUE', x + 22, y + 13);
     ctx.font = `bold 22px ${FONT}`;
-    ctx.fillText(String(world.score.home), x + 60, y + 27);
-    ctx.textAlign = 'center';
-    ctx.fillText('–', x + w / 2 - 8, y + 27);
+    ctx.fillText(String(world.score.home), x + 22, y + 22);
+    ctx.font = `bold 12px ${FONT}`;
+    ctx.fillText('HOME', x + 42, y + 22);
     ctx.textAlign = 'right';
-    ctx.fillText(String(world.score.away), x + w - 60, y + 27);
+    ctx.font = `bold 12px ${FONT}`;
+    ctx.fillText('AWAY', x + w - 42, y + 22);
+    ctx.font = `bold 22px ${FONT}`;
+    ctx.fillText(String(world.score.away), x + w - 22, y + 22);
+    ctx.textAlign = 'center';
+    ctx.font = `bold 22px ${FONT}`;
+    ctx.fillText('–', x + w / 2 - 8, y + 22);
 
     // The clock: 90 minutes compressed into MATCH.realSeconds.
     const gameSec = Math.min(90 * 60, Math.floor((world.clockSeconds / MATCH.realSeconds) * 90 * 60));
     const mm = String(Math.floor(gameSec / 60)).padStart(2, '0');
     const ss = String(gameSec % 60).padStart(2, '0');
     ctx.textAlign = 'center';
-    ctx.fillStyle = screen === SCREEN_FULLTIME ? PALETTE.accent : PALETTE.text;
-    ctx.font = `bold 18px ${FONT}`;
-    ctx.fillText(screen === SCREEN_FULLTIME ? 'FT' : `${mm}:${ss}`, x + w / 2 - 8, y + 13);
+    ctx.fillStyle = screen === SCREEN_FULLTIME ? PALETTE.accent : PALETTE.muted;
+    ctx.font = `bold 13px ${FONT}`;
+    ctx.fillText(screen === SCREEN_FULLTIME ? 'FULL TIME' : `${mm}:${ss}`, x + w / 2 - 8, y + 32);
     ctx.textAlign = 'left';
   }
 

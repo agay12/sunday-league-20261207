@@ -18,7 +18,7 @@ function autopilot(world) {
   const ball = world.ball;
   const dir = toward(c.x, c.y, ball.x, ball.y);
   const goalX = PITCH.x + PITCH.w;
-  const goalY = PITCH.y + PITCH.h / 2;
+  const goalY = PITCH.y + PITCH.h / 2 - 30; // aim inside the post, past the keeper's line
   const goalDist = distance(c.x, c.y, goalX, goalY);
   const control = {
     ax: 0, ay: 0, sprint: dir.d > 60 && c.stamina > 20,
@@ -30,7 +30,7 @@ function autopilot(world) {
   }
   const canKick = distance(c.x, c.y, ball.x, ball.y) < 26;
   if (canKick) {
-    if (goalDist < 340) {
+    if (goalDist < 360) {
       control.action = { action: 1, power: Math.min(1, goalDist / 300) };
     } else {
       // Push the ball up the pitch with a dribble-strength shot toward goal.
@@ -44,8 +44,8 @@ function autopilot(world) {
 function plantChance(world) {
   const homeFW = world.players.find((p) => p.side === 'home' && p.role === 'FW');
   const ball = world.ball;
-  ball.x = PITCH.x + PITCH.w - 170;
-  ball.y = PITCH.y + PITCH.h / 2 + 40;
+  ball.x = PITCH.x + PITCH.w - 150;
+  ball.y = PITCH.y + PITCH.h / 2 + 36;
   ball.vx = 0; ball.vy = 0; ball.vz = 0; ball.z = 0;
   homeFW.x = ball.x - 12;
   homeFW.y = ball.y;
@@ -70,7 +70,7 @@ export function stageShot(name, world) {
   if (name === 'goal') {
     plantChance(world);
     // Run until the shot goes in (or a while, then leave whatever happened).
-    for (let i = 0; i < 240; i += 1) {
+    for (let i = 0; i < 900; i += 1) {
       const ev = world.step(STEP, autopilot(world));
       if (ev === EV_GOAL) break; // the celebration banner is up
       if (world.phase === 'goal') break;
@@ -78,10 +78,10 @@ export function stageShot(name, world) {
     return SCREEN_PLAY;
   }
   if (name === 'fulltime') {
-    // Fast-forward almost to the whistle, then step over it so the result screen shows.
-    world.clockSeconds = 118.9;
+    // Play the whole match out under the autopilot, then step over the whistle so the result
+    // screen shows with whatever the game really produced.
     world.phase = 'play';
-    for (let i = 0; i < 200; i += 1) {
+    for (let i = 0; i < 9000; i += 1) {
       const ev = world.step(STEP, autopilot(world));
       if (ev === EV_FULLTIME) break;
     }
